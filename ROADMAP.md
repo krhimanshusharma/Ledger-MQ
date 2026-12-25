@@ -23,13 +23,13 @@
 ---
 
 ## Phase 1: Shared Core Engine & CI Foundation (Rust)
-- [ ] Create Cargo workspace (`Cargo.toml`) and `crates/ledger-core` (`serde`, `serde_json`, `sha2`, `hex`, `thiserror`).
-- [ ] Implement `events.rs` (`MilestoneStatus`, `LedgerEventKind`, `AuditEvent`).
-- [ ] Implement `audit.rs` (`compute_event_hash`, `verify_chain` with SHA-256 tamper detection).
-- [ ] Implement `engine.rs` (`GovernanceLedger`, `MilestoneState`, `LedgerError`, allocation/reallocation math, evidence-gated approval).
-- [ ] Write full unit & integration test suite (`tests/ledger_tests.rs`) covering valid lifecycle, insufficient allocation, missing/mismatched evidence hash, and tampered chain detection.
-- [ ] Add `docs/architecture.md` (Mermaid diagram of hybrid 2+3 architecture) and `docs/design_tokens.md`.
-- [ ] Add `.github/workflows/ci.yml` running `cargo test --workspace` and `cargo clippy --all-targets`.
+- [x] Create Cargo workspace (`Cargo.toml`) and `crates/ledger-core` (`serde`, `serde_json`, `sha2`, `hex`, `thiserror`).
+- [x] Implement `events.rs` (`MilestoneStatus`, `LedgerEventKind`, `AuditEvent`).
+- [x] Implement `audit.rs` (`compute_event_hash`, `verify_chain` with SHA-256 tamper detection).
+- [x] Implement `engine.rs` (`GovernanceLedger`, `MilestoneState`, `LedgerError`, allocation/reallocation math, evidence-gated approval).
+- [x] Write full unit & integration test suite (`tests/ledger_tests.rs`) covering valid lifecycle, insufficient allocation, missing/mismatched evidence hash, and tampered chain detection.
+- [x] Add `docs/architecture.md` (Mermaid diagram of hybrid 2+3 architecture) and `docs/design_tokens.md`.
+- [x] Add `.github/workflows/ci.yml` running `cargo test --workspace` and `cargo clippy --all-targets`.
 - **Verification:** `cargo test --workspace && cargo clippy --all-targets -- -D warnings`
 
 ## Phase 2: Offline-First SQLite Storage & Signed Sync Protocol
@@ -76,3 +76,8 @@
 
 ## Phase Completion Log
 *(Agent appends completed phase summaries here)*
+
+### Phase 1: Shared Core Engine & CI Foundation (Rust) — 2026-12-25
+- **Branch:** `phase-1-shared-core-engine` (PR against `main`)
+- **Summary:** Scaffolded Cargo workspace and `crates/ledger-core` (`events.rs`, `audit.rs`, `engine.rs`, `lib.rs`) implementing allocation/reallocation math, evidence-gated approvals, deterministic replay, and SHA-256 hash-chain tamper detection. Added integration and unit tests, `docs/architecture.md` (hybrid 2+3 Mermaid diagrams), `docs/design_tokens.md` (MenQor Holding design system), `.github/workflows/ci.yml`, and `.gitignore`.
+- **Verification:** `cargo fmt --all -- --check` passed; `cargo test --workspace` passed (6 unit tests + 5 integration tests, 0 failed); `cargo clippy --all-targets -- -D warnings` passed with 0 warnings.
